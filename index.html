@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3D warehouse</title>
+<meta name="description" content="A plumbing and heating warehouse you can walk through in the browser: search, barcode picking, routes, delivery notes and an agent with rules. Sample data.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="stile.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section id="scena" aria-label="The warehouse in 3D">
+  <div id="attesa"><b>Building the warehouse…</b><span>A few seconds.</span></div>
+  <nav id="viste" aria-label="Viewpoints">
+    <button data-a="vista:tutto" data-v="tutto">Overview</button>
+    <button data-a="vista:alto" data-v="alto">From above</button>
+    <button data-a="vista:cammina" data-v="cammina">Go inside</button>
+    <label class="zona"><span class="nascosto">Go to an area</span><select id="zona">
+      <option value="">Go to…</option><option value="porta">Green door</option><option value="pe">Green baskets</option><option value="corsia">Long aisle</option><option value="sud">Long wall</option><option value="nordal">Nordal Titan</option><option value="portali">Openings in line</option><option value="bancali">Pallets</option><option value="portoni">Loading doors and shop</option>
+    </select></label>
+    <button id="apri" data-a="pannello">Open the panel</button>
+  </nav>
+  <div id="detto" aria-live="polite"></div>
+  <div id="avviso" role="status"><span></span><button data-a="annullaUltimo">Undo</button></div>
+  <canvas id="mappa" role="img" aria-label="Floor map: tap a point to go there"></canvas>
+  <div id="passi" aria-label="Movement controls">
+    <button data-w="l" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h9a6 6 0 0 1 6 6v3"/></svg></button>
+    <button data-w="f" aria-label="Forward, or zoom in"><svg class="d" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg><svg class="f" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button data-w="r" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5M20 10h-9a6 6 0 0 0-6 6v3"/></svg></button>
+    <i></i><button data-w="b" aria-label="Back, or zoom out"><svg class="d" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></svg><svg class="f" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  </div>
+  <div id="did" aria-live="polite"></div>
+  <div id="tip"></div>
+</section>
+<aside>
+  <div id="piega"><button data-a="piega:-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>More 3D</button><button data-a="piega:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>More list</button></div>
+  <header>
+    <h1>3D warehouse</h1><button id="chiudi" data-a="pannello">Hide</button>
+    <input id="cerca" type="search" placeholder="Name, size or code" autocomplete="off" aria-label="Search for an item">
+  </header>
+  <main id="pan" tabindex="-1"></main>
+  <form id="parla">
+    <button type="button" id="mic" aria-pressed="false" aria-label="Speak" hidden><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <input type="text" id="dici" autocomplete="off" enterkeyhint="send" placeholder="Say what happened" aria-label="Message for the agent">
+    <button class="go">Send</button>
+  </form>
+</aside>
+<script type="module" src="app.js"></script>
+</body>
+</html>
